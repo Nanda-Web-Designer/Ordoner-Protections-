@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ordener Protections – Sécurité Paris 18</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;color:#1a1a1a;background:#fff;overflow-x:hidden}
+nav{display:flex;justify-content:space-between;align-items:center;padding:1rem 2rem;background:#111;position:sticky;top:0;z-index:100;transition:box-shadow 0.3s}
+nav.scrolled{box-shadow:0 2px 30px rgba(200,169,110,0.15)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-svg{width:40px;height:40px}
+.logo-text{color:white;font-size:1.1rem;font-weight:700;letter-spacing:0.02em}
+.logo-text span{color:#C8A96E}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{text-decoration:none;color:#aaa;font-size:0.85rem;font-weight:500;letter-spacing:0.03em;transition:color 0.2s}
+.nav-links a:hover{color:#C8A96E}
+.nav-cta{background:#C8A96E;color:#111 !important;padding:0.5rem 1.2rem;border-radius:5px;font-weight:700 !important;transition:transform 0.2s,background 0.2s !important}
+.nav-cta:hover{background:#d4b87a !important;transform:scale(1.04)}
+.hero{background:#111;color:white;padding:5rem 2rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;right:-100px;top:-100px;width:500px;height:500px;background:radial-gradient(circle,rgba(200,169,110,0.07) 0%,transparent 70%);pointer-events:none}
+.hero-inner{max-width:960px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(200,169,110,0.15);border:1px solid rgba(200,169,110,0.3);padding:0.4rem 1rem;border-radius:20px;font-size:0.75rem;font-weight:600;color:#C8A96E;margin-bottom:1.5rem;letter-spacing:0.05em;text-transform:uppercase;animation:fadeDown 0.6s ease both}
+.hero h1{font-size:2.8rem;font-weight:900;line-height:1.1;margin-bottom:1rem;animation:fadeUp 0.7s 0.1s ease both}
+.hero h1 span{color:#C8A96E}
+.hero p{font-size:1rem;opacity:0.7;line-height:1.8;margin-bottom:2rem;animation:fadeUp 0.7s 0.2s ease both}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;animation:fadeUp 0.7s 0.3s ease both}
+.btn-gold{background:#C8A96E;color:#111;padding:0.9rem 1.8rem;border-radius:6px;font-weight:700;text-decoration:none;font-size:0.95rem;display:inline-block;transition:transform 0.2s,box-shadow 0.2s}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(200,169,110,0.35)}
+.btn-gold:active{transform:translateY(0)}
+.btn-outline{border:1px solid rgba(255,255,255,0.3);color:white;padding:0.9rem 1.8rem;border-radius:6px;font-weight:600;text-decoration:none;font-size:0.95rem;display:inline-block;transition:border-color 0.2s,background 0.2s}
+.btn-outline:hover{border-color:rgba(255,255,255,0.6);background:rgba(255,255,255,0.05)}
+.hero-right{display:flex;flex-direction:column;gap:12px;animation:fadeIn 0.8s 0.4s ease both}
+.stat-box{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:10px;padding:1.2rem;display:flex;align-items:center;gap:1rem;transition:border-color 0.2s,background 0.2s}
+.stat-box:hover{border-color:rgba(200,169,110,0.3);background:rgba(200,169,110,0.05)}
+.stat-icon{font-size:1.8rem}
+.stat-num{font-size:1.5rem;font-weight:900;color:#C8A96E}
+.stat-label{font-size:0.78rem;color:#888;margin-top:2px}
+.shop-overlay{position:relative}
+.shop-overlay::after{content:'145 Rue Ordener, 75018 Paris';position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,0.8));color:white;padding:2rem 2rem 1.2rem;font-weight:600;font-size:0.95rem}
+.shop-photo{width:100%;height:320px;object-fit:cover;object-position:center;display:block}
+.urgence{background:#C8A96E;padding:1rem 2rem;display:flex;align-items:center;justify-content:center;gap:2rem;flex-wrap:wrap}
+.urgence p{color:#111;font-weight:700;font-size:0.95rem}
+.urgence a{background:#111;color:#C8A96E;padding:0.6rem 1.5rem;border-radius:5px;font-weight:700;text-decoration:none;font-size:0.9rem;white-space:nowrap;transition:transform 0.2s}
+.urgence a:hover{transform:scale(1.04)}
+.section{padding:4rem 2rem;max-width:1000px;margin:0 auto}
+.section-title{font-size:1.8rem;font-weight:800;margin-bottom:0.4rem;text-align:center}
+.section-sub{color:#666;text-align:center;margin-bottom:0;font-size:0.95rem}
+.gold-line{width:40px;height:3px;background:#C8A96E;margin:0.8rem auto 2.5rem;border-radius:2px}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem}
+.service-card{border:1px solid #eee;border-radius:10px;padding:1.5rem;text-align:center;transition:all 0.3s;cursor:default}
+.service-card:hover{border-color:#C8A96E;transform:translateY(-4px);box-shadow:0 12px 30px rgba(200,169,110,0.12)}
+.service-icon{font-size:2rem;margin-bottom:0.8rem;display:block;transition:transform 0.3s}
+.service-card:hover .service-icon{transform:scale(1.15)}
+.service-card h3{font-size:0.9rem;font-weight:700;margin-bottom:0.4rem}
+.service-card p{font-size:0.8rem;color:#666;line-height:1.5}
+.dark-section{background:#111;padding:4rem 2rem}
+.dark-inner{max-width:1000px;margin:0 auto}
+.dark-section .section-title{color:white}
+.dark-section .section-sub{color:#aaa}
+.points-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;margin-top:2rem}
+.point{padding:1.5rem;border:1px solid rgba(255,255,255,0.07);border-radius:10px;transition:border-color 0.3s,background 0.3s}
+.point:hover{border-color:rgba(200,169,110,0.35);background:rgba(200,169,110,0.05)}
+.point-icon{font-size:1.5rem;margin-bottom:0.8rem;display:block}
+.point h4{color:white;font-weight:700;font-size:0.95rem;margin-bottom:0.4rem}
+.point p{color:#aaa;font-size:0.82rem;line-height:1.6}
+.avis-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem}
+.avis-card{border:1px solid #eee;border-radius:10px;padding:1.5rem;transition:transform 0.3s,box-shadow 0.3s}
+.avis-card:hover{transform:translateY(-3px);box-shadow:0 10px 25px rgba(0,0,0,0.07)}
+.stars{color:#C8A96E;margin-bottom:0.8rem;font-size:1rem}
+.avis-card p{font-size:0.88rem;color:#444;line-height:1.7;margin-bottom:1rem;font-style:italic}
+.avis-author{font-weight:700;font-size:0.82rem}
+.horaires{background:#f8f8f6;padding:4rem 2rem}
+.horaires-inner{max-width:700px;margin:0 auto;text-align:center}
+.horaires-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1rem;margin-top:2rem}
+.jour{background:white;border:1px solid #eee;border-radius:8px;padding:1rem;transition:border-color 0.2s}
+.jour:hover{border-color:#C8A96E}
+.jour-nom{font-size:0.78rem;font-weight:700;color:#666;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.4rem}
+.jour-heure{font-size:0.82rem;color:#1a1a1a;font-weight:500;line-height:1.6}
+.ferme{color:#ccc !important}
+.contact{background:#111;padding:4rem 2rem;text-align:center}
+.contact h2{color:white;font-size:2rem;font-weight:800;margin-bottom:0.8rem}
+.contact p{color:#aaa;margin-bottom:2rem}
+.contact-grid{display:flex;justify-content:center;gap:3rem;flex-wrap:wrap;margin-top:2.5rem}
+.contact-item .label{font-size:0.72rem;color:#666;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.3rem}
+.contact-item .value{color:white;font-weight:700;font-size:0.95rem}
+footer{background:#000;color:#555;text-align:center;padding:1.2rem;font-size:0.8rem}
+footer span{color:#C8A96E}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.6s ease,transform 0.6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@media(max-width:650px){.hero-inner{grid-template-columns:1fr}.hero h1{font-size:2rem}.nav-links{display:none}}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a class="logo" href="#">
+    <svg class="logo-svg" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="40" height="40" rx="7" fill="#C8A96E"/>
+      <path d="M20 6 L34 12 L34 22 C34 29 20 36 20 36 C20 36 6 29 6 22 L6 12 Z" fill="#111" opacity="0.85"/>
+      <text x="20" y="26" text-anchor="middle" font-family="Inter,sans-serif" font-weight="900" font-size="13" fill="#C8A96E" letter-spacing="1">OP</text>
+    </svg>
+    <div class="logo-text">Ordener <span>Protections</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#avis">Avis</a></li>
+    <li><a href="#horaires">Horaires</a></li>
+    <li><a href="tel:0142629398" class="nav-cta">Nous appeler</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">🔒 Sécurité Paris 18ème</div>
+      <h1>Votre expert en <span>sécurité</span> à Paris</h1>
+      <p>Alarmes, vidéosurveillance, contrôle d'accès, coffres-forts — nous protégeons vos biens avec des solutions professionnelles sur mesure.</p>
+      <div class="hero-btns">
+        <a href="tel:0142629398" class="btn-gold">📞 01 42 62 93 98</a>
+        <a href="#contact" class="btn-outline">Devis gratuit</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="stat-box">
+        <div class="stat-icon">⭐</div>
+        <div><div class="stat-num">4/5</div><div class="stat-label">Note client moyenne</div></div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-icon">⚡</div>
+        <div><div class="stat-num">24h/24</div><div class="stat-label">Service d'urgence disponible</div></div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-icon">🛡️</div>
+        <div><div class="stat-num">100%</div><div class="stat-label">Devis gratuit & sans engagement</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="shop-overlay">
+  <img class="shop-photo" src="https://streetviewpixels-pa.googleapis.com/v1/thumbnail?panoid=CAoSLEFGMVFpcFBhM3hkZ0ZKSHZzV2k5SHZwT3RqNEtPMlN4VnVxeXNWMWxkbA&cb_client=maps_sv.tactile.gps&w=1200&h=320&yaw=180&pitch=0&thumbfov=100" alt="Devanture Ordener Protections" onerror="this.style.display='none';document.querySelector('.shop-overlay').style.display='none'"/>
+</div>
+
+<div class="urgence">
+  <p>🚨 Urgence sécurité ? Intervention rapide disponible 24h/24</p>
+  <a href="tel:0142629398">Appeler maintenant</a>
+</div>
+
+<div class="section reveal" id="services">
+  <h2 class="section-title">Nos prestations</h2>
+  <p class="section-sub">Des solutions complètes pour protéger votre domicile, commerce ou entreprise</p>
+  <div class="gold-line"></div>
+  <div class="services-grid">
+    <div class="service-card"><span class="service-icon">📹</span><h3>Vidéosurveillance</h3><p>Installation caméras intérieur & extérieur, télésurveillance à distance</p></div>
+    <div class="service-card"><span class="service-icon">🚨</span><h3>Alarme anti-intrusion</h3><p>Alarmes sans fil, détection volumétrique et périmétrique</p></div>
+    <div class="service-card"><span class="service-icon">🔐</span><h3>Contrôle d'accès</h3><p>Digicode, interphone, portier vidéo, automatisme de portails</p></div>
+    <div class="service-card"><span class="service-icon">🗄️</span><h3>Coffres-forts</h3><p>Installation et dépannage de coffres-forts toutes marques</p></div>
+    <div class="service-card"><span class="service-icon">🔥</span><h3>Alarme incendie</h3><p>Détecteurs de fumée, systèmes d'alarme incendie certifiés</p></div>
+    <div class="service-card"><span class="service-icon">🌫️</span><h3>Brouillard opacifiant</h3><p>Système de dissuasion par brouillard pour commerces</p></div>
+  </div>
+</div>
+
+<div class="dark-section">
+  <div class="dark-inner reveal">
+    <h2 class="section-title">Pourquoi nous choisir ?</h2>
+    <p class="section-sub">Des professionnels de la sécurité qui vous accompagnent de A à Z</p>
+    <div class="points-grid">
+      <div class="point"><span class="point-icon">🎯</span><h4>Devis gratuit</h4><p>Un devis détaillé, gratuit et sans engagement réalisé sur mesure pour votre situation</p></div>
+      <div class="point"><span class="point-icon">⚡</span><h4>Intervention rapide</h4><p>Service d'urgence disponible 24h/24 pour toutes vos situations critiques</p></div>
+      <div class="point"><span class="point-icon">🔒</span><h4>Confidentialité assurée</h4><p>Vos informations et l'accès à vos locaux restent strictement confidentiels</p></div>
+      <div class="point"><span class="point-icon">🛠️</span><h4>Toutes marques</h4><p>Réparations, installations et maintenance sur toutes marques de systèmes de sécurité</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="section reveal" id="avis">
+  <h2 class="section-title">Avis de nos clients</h2>
+  <p class="section-sub">La confiance de nos clients est notre meilleure récompense</p>
+  <div class="gold-line"></div>
+  <div class="avis-grid">
+    <div class="avis-card">
+      <div class="stars">★★★★★</div>
+      <p>"Merci pour votre intervention, votre efficacité et professionnalisme pour mon ouverture de porte blindée dans la nuit. Très bonne prestation, société très sérieuse à recommander."</p>
+      <div class="avis-author">— Porschecup997</div>
+    </div>
+    <div class="avis-card">
+      <div class="stars">★★★★★</div>
+      <p>"Une intervention en urgence suite à intrusion. L'équipe a été compréhensive, réactive et pédagogue. Les tarifs sont clairs d'emblée et l'intervention a été de grande qualité."</p>
+      <div class="avis-author">— Albert B.</div>
+    </div>
+    <div class="avis-card">
+      <div class="stars">★★★★★</div>
+      <p>"Très professionnels, ils nous ont renseigné avec précision et sont intervenus très rapidement ! Une adresse à retenir absolument."</p>
+      <div class="avis-author">— Amélie S.</div>
+    </div>
+  </div>
+</div>
+
+<div class="horaires reveal" id="horaires">
+  <div class="horaires-inner">
+    <h2 class="section-title">Horaires d'ouverture</h2>
+    <p class="section-sub">145 Rue Ordener, 75018 Paris</p>
+    <div class="gold-line"></div>
+    <div class="horaires-grid">
+      <div class="jour"><div class="jour-nom">Lundi</div><div class="jour-heure">09h–12h30<br>14h–18h</div></div>
+      <div class="jour"><div class="jour-nom">Mardi</div><div class="jour-heure">09h–12h30<br>14h–18h</div></div>
+      <div class="jour"><div class="jour-nom">Mercredi</div><div class="jour-heure">09h–12h30<br>14h–18h</div></div>
+      <div class="jour"><div class="jour-nom">Jeudi</div><div class="jour-heure">09h–12h30<br>14h–18h</div></div>
+      <div class="jour"><div class="jour-nom">Vendredi</div><div class="jour-heure">09h–12h30<br>14h–18h</div></div>
+      <div class="jour"><div class="jour-nom">Samedi</div><div class="jour-heure ferme">Fermé</div></div>
+      <div class="jour"><div class="jour-nom">Dimanche</div><div class="jour-heure ferme">Fermé</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="contact reveal" id="contact">
+  <h2>Demandez votre devis gratuit</h2>
+  <p>Contactez-nous, nos experts vous répondent rapidement</p>
+  <div class="hero-btns" style="justify-content:center">
+    <a href="tel:0142629398" class="btn-gold">📞 01 42 62 93 98</a>
+    <a href="#" class="btn-outline">✉️ Envoyer un message</a>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-item"><div class="label">Adresse</div><div class="value">145 Rue Ordener, 75018 Paris</div></div>
+    <div class="contact-item"><div class="label">Téléphone</div><div class="value">01 42 62 93 98</div></div>
+    <div class="contact-item"><div class="label">Urgences</div><div class="value">24h/24</div></div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2024 <span>Ordener Protections</span> — 145 Rue Ordener, 75018 Paris — Tous droits réservés</p>
+</footer>
+
+<script>
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll',()=>{navbar.classList.toggle('scrolled',window.scrollY>30)});
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*80)}})
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
